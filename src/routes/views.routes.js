@@ -3,6 +3,8 @@ const router = express.Router();
 const controller = require('../controllers/views');
 const upload = require('../middleware/upload');
 
+router.get('/', (req, res) => res.redirect('/books'));
+
 router.get('/books', controller.index);
 router.get('/books/create', controller.createForm);
 router.get('/books/:id', controller.view);

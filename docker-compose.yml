@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - uploads:/app/uploads/books
+      - data:/data
+    depends_on:
+      - counter
+
+  counter:
+    build: ./counter-service
+    volumes:
+      - counter-data:/data
+
+volumes:
+  uploads:
+  data:
+  counter-data:
